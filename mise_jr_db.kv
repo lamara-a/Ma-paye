@@ -1,0 +1,623 @@
+WindowManager:
+    Login:
+    RegisterPage:
+    AcceuilPage:
+    GestionPage:
+    ColonnesPage:
+    SuccesPage:
+    DateretourPage:
+    CreatedbPage:
+    AjouterPage:
+    Mise_ajourPage:
+    RecherchePage:
+    ResultatPage:
+    SupprimerPage:
+    BanquePage:
+    AfficheurPage:
+
+<Login>:
+    name: "connect"
+    valide: valider
+    MDBoxLayout:
+        orientation: "vertical"
+        md_bg_color: "#F1F5F9"
+        FloatLayout:
+            MDLabel:
+                text: "Gestion de Solde"
+                halign: "center"
+                font_style: "H4"
+                bold: True
+                pos_hint: {"center_x": 0.5, "center_y": 0.80}
+            MDTextField:
+                id: valider
+                hint_text: "Votre code d'entrée"
+                helper_text: "Code à 4 chiffres"
+                helper_text_mode: "persistent"
+                multiline: False
+                halign: "center"
+                max_text_length: 4
+                password: True
+                icon_right: "account-lock"
+                pos_hint: {"center_x": 0.5, "center_y": 0.62}
+                size_hint_x: 0.72
+                mode: "rectangle"
+            MDRoundFlatIconButton:
+                text: "Valider"
+                md_bg_color: "green"
+                text_color: "white"
+                icon: "login"
+                size_hint: (0.60, 0.07)
+                pos_hint: {"center_x": 0.5, "center_y": 0.48}
+                on_release: root.entrer()
+            MDTextButton:
+                text: "Créer un compte (nouveau code)"
+                pos_hint: {"center_x": 0.5, "center_y": 0.36}
+                on_release: root.manager.current = "register"
+            MDIconButton:
+                icon: "logout"
+                md_bg_color: "red"
+                pos_hint: {"center_x": 0.85, "center_y": 0.12}
+                on_release: root.quitter()
+
+<RegisterPage>:
+    name: "register"
+    nouveau_code: code_reg
+    status_lbl: reg_status
+    MDBoxLayout:
+        orientation: "vertical"
+        FloatLayout:
+            MDTopAppBar:
+                title: "Créer un code d'accès"
+                pos_hint: {"top": 1}
+            MDTextField:
+                id: code_reg
+                hint_text: "Nouveau code (4 chiffres)"
+                max_text_length: 4
+                multiline: False
+                pos_hint: {"center_x": 0.5, "center_y": 0.65}
+                size_hint_x: 0.75
+                mode: "rectangle"
+            MDLabel:
+                id: reg_status
+                text: ""
+                halign: "center"
+                pos_hint: {"center_x": 0.5, "center_y": 0.54}
+            MDRoundFlatIconButton:
+                text: "Enregistrer"
+                md_bg_color: "green"
+                text_color: "white"
+                icon: "content-save"
+                size_hint: (0.7, 0.07)
+                pos_hint: {"center_x": 0.5, "center_y": 0.42}
+                on_release: root.creer_code()
+            MDRoundFlatIconButton:
+                text: "Retour"
+                icon: "arrow-left"
+                size_hint: (0.7, 0.07)
+                pos_hint: {"center_x": 0.5, "center_y": 0.32}
+                on_release: root.retour()
+
+<AcceuilPage>:
+    name: "acceuil"
+    MDBoxLayout:
+        orientation: "vertical"
+        FloatLayout:
+            MDTopAppBar:
+                title: "Accueil"
+                pos_hint: {"top": 1}
+                elevation: 4
+            MDLabel:
+                text: "Bienvenue dans votre\nbase de données"
+                halign: "center"
+                font_style: "H4"
+                bold: True
+                pos_hint: {"center_x": 0.5, "center_y": 0.65}
+            MDRaisedButton:
+                text: "Accéder à la gestion >>"
+                size_hint: (0.75, 0.07)
+                pos_hint: {"center_x": 0.5, "center_y": 0.42}
+                on_release: root.login()
+            MDRaisedButton:
+                text: "Se déconnecter"
+                md_bg_color: "red"
+                text_color: "white"
+                size_hint: (0.75, 0.07)
+                pos_hint: {"center_x": 0.5, "center_y": 0.30}
+                on_release: root.exite()
+
+<GestionPage>:
+    name: "login"
+    MDBoxLayout:
+        orientation: "vertical"
+        MDTopAppBar:
+            title: "Gestion de solde"
+            elevation: 4
+        ScrollView:
+            MDBoxLayout:
+                orientation: "vertical"
+                spacing: dp(10)
+                padding: dp(20)
+                size_hint_y: None
+                height: self.minimum_height
+                MDRoundFlatIconButton:
+                    text: "Gestion des colonnes"
+                    icon: "table-column"
+                    size_hint_x: 1
+                    on_release: root.gestion_col()
+                MDRoundFlatIconButton:
+                    text: "Date du retour"
+                    icon: "calendar"
+                    size_hint_x: 1
+                    on_release: root.date_retour()
+                MDRoundFlatIconButton:
+                    text: "Banque"
+                    icon: "bank"
+                    size_hint_x: 1
+                    on_release: root.banque()
+                MDRoundFlatIconButton:
+                    text: "Créer la base de données"
+                    icon: "database-plus"
+                    size_hint_x: 1
+                    on_release: root.create_tb()
+                MDRoundFlatIconButton:
+                    text: "Ajouter un mois"
+                    icon: "plus"
+                    size_hint_x: 1
+                    on_release: root.ajouter()
+                MDRoundFlatIconButton:
+                    text: "Mise à jour des données"
+                    icon: "update"
+                    size_hint_x: 1
+                    on_release: root.mise_jour()
+                MDRoundFlatIconButton:
+                    text: "Recherche par ID ou mois"
+                    icon: "magnify"
+                    size_hint_x: 1
+                    on_release: root.recherche()
+                MDRoundFlatIconButton:
+                    text: "Supprimer un mois"
+                    icon: "trash-can-outline"
+                    size_hint_x: 1
+                    on_release: root.supprimer()
+                MDRoundFlatIconButton:
+                    text: "Afficher les données"
+                    icon: "database-eye"
+                    size_hint_x: 1
+                    on_release: root.afficher()
+                MDRoundFlatIconButton:
+                    text: "Quitter la page"
+                    md_bg_color: "red"
+                    text_color: "white"
+                    icon: "location-exit"
+                    size_hint_x: 1
+                    on_release: root.sortir()
+
+<ColonnesPage>:
+    name: "colonne"
+    ajoute_col: col_add
+    nom_table: tbl_name
+    ancien_col: col_old
+    nouveau_col: col_new
+    MDBoxLayout:
+        orientation: "vertical"
+        MDTopAppBar:
+            title: "Gestion des colonnes"
+        MDBoxLayout:
+            orientation: "vertical"
+            padding: dp(20)
+            spacing: dp(12)
+            MDTextField:
+                id: col_add
+                hint_text: "Nom de la nouvelle colonne"
+            MDRoundFlatIconButton:
+                text: "Ajouter colonne"
+                icon: "plus"
+                size_hint_x: 1
+                on_release: root.ajouter_colonne()
+            MDTextField:
+                id: tbl_name
+                text: "compte"
+                hint_text: "Nom de la table"
+            MDTextField:
+                id: col_old
+                hint_text: "Colonne existante"
+            MDTextField:
+                id: col_new
+                hint_text: "Nouveau nom de colonne"
+            MDRoundFlatIconButton:
+                text: "Renommer colonne"
+                icon: "pencil"
+                size_hint_x: 1
+                on_release: root.renomer_colonne()
+            MDRoundFlatIconButton:
+                text: "Supprimer colonne"
+                icon: "delete"
+                md_bg_color: "orange"
+                text_color: "white"
+                size_hint_x: 1
+                on_release: root.supprimer_col()
+            MDRoundFlatIconButton:
+                text: "Quitter la page"
+                md_bg_color: "red"
+                text_color: "white"
+                icon: "location-exit"
+                size_hint_x: 1
+                on_release: root.quitter()
+
+<SuccesPage>:
+    name: "succes"
+    MDBoxLayout:
+        orientation: "vertical"
+        padding: dp(24)
+        spacing: dp(20)
+        MDLabel:
+            text: "Opération effectuée avec succès"
+            halign: "center"
+            font_style: "H5"
+            bold: True
+        MDRoundFlatIconButton:
+            text: "Retour au menu"
+            icon: "check"
+            md_bg_color: "green"
+            text_color: "white"
+            pos_hint: {"center_x": 0.5}
+            on_release: root.quitter()
+
+<DateretourPage>:
+    name: "retour"
+    mois_rep: mois_r
+    date_rep: date_rp
+    date_ret: date_rt
+    MDBoxLayout:
+        orientation: "vertical"
+        MDTopAppBar:
+            title: "Dates de départ & retour"
+        MDBoxLayout:
+            orientation: "vertical"
+            padding: dp(20)
+            spacing: dp(12)
+            MDTextField:
+                id: mois_r
+                hint_text: "Mois recherché"
+            MDTextField:
+                id: date_rp
+                hint_text: "Date de départ / reprise"
+            MDTextField:
+                id: date_rt
+                hint_text: "Date de retour"
+            MDRoundFlatIconButton:
+                text: "Voir date de départ"
+                icon: "calendar-arrow-right"
+                size_hint_x: 1
+                on_release: root.date_reprise()
+            MDRoundFlatIconButton:
+                text: "Voir date de retour"
+                icon: "calendar-arrow-left"
+                size_hint_x: 1
+                on_release: root.date_retour()
+            MDRoundFlatIconButton:
+                text: "Quitter la page"
+                md_bg_color: "red"
+                text_color: "white"
+                icon: "location-exit"
+                size_hint_x: 1
+                on_release: root.quitter()
+
+<CreatedbPage>:
+    name: "create"
+    MDBoxLayout:
+        orientation: "vertical"
+        MDTopAppBar:
+            title: "Base de données"
+        MDBoxLayout:
+            orientation: "vertical"
+            padding: dp(24)
+            spacing: dp(16)
+            MDLabel:
+                text: "Initialiser les tables SQLite (compte & motcle)"
+                halign: "center"
+            MDRoundFlatIconButton:
+                text: "Créer la base de données"
+                icon: "database-check"
+                md_bg_color: "green"
+                text_color: "white"
+                size_hint_x: 1
+                on_release: root.creer_bd()
+            MDRoundFlatIconButton:
+                text: "Quitter la page"
+                icon: "location-exit"
+                md_bg_color: "red"
+                text_color: "white"
+                size_hint_x: 1
+                on_release: root.quitter()
+
+<AjouterPage>:
+    name: "ajouter"
+    lba_t: lba
+    mois_dtt: mois_dt
+    jour_dtt: jour_dt
+    jour_drr: jour_dr
+    solde_: solde
+    date_dpp: date_dp
+    MDBoxLayout:
+        orientation: "vertical"
+        MDTopAppBar:
+            title: "Ajouter votre mois"
+        ScrollView:
+            MDBoxLayout:
+                orientation: "vertical"
+                padding: dp(20)
+                spacing: dp(10)
+                size_hint_y: None
+                height: self.minimum_height
+                MDLabel:
+                    id: lba
+                    text: "MOIS"
+                    halign: "center"
+                    font_style: "H6"
+                    bold: True
+                    size_hint_y: None
+                    height: dp(40)
+                MDTextField:
+                    id: mois_dt
+                    hint_text: "Mois de travail (ex: Janvier / 2026)"
+                    mode: "round"
+                MDTextField:
+                    id: jour_dt
+                    hint_text: "Nombre de jours travaillés"
+                    mode: "round"
+                MDTextField:
+                    id: jour_dr
+                    hint_text: "Jours de récupération"
+                    mode: "round"
+                MDTextField:
+                    id: solde
+                    hint_text: "Solde en DA"
+                    mode: "round"
+                MDTextField:
+                    id: date_dp
+                    hint_text: "Date du virement de la paye"
+                    mode: "round"
+                MDRoundFlatIconButton:
+                    text: "Ajouter"
+                    md_bg_color: "green"
+                    text_color: "white"
+                    icon: "plus"
+                    size_hint_x: 1
+                    on_release: root.ajouter_db()
+                MDRoundFlatIconButton:
+                    text: "Annuler"
+                    md_bg_color: "blue"
+                    text_color: "white"
+                    icon: "cancel"
+                    size_hint_x: 1
+                    on_release: root.annuler()
+                MDRoundFlatIconButton:
+                    text: "Quitter la page"
+                    md_bg_color: "red"
+                    text_color: "white"
+                    icon: "location-exit"
+                    size_hint_x: 1
+                    on_release: root.quitter()
+
+<Mise_ajourPage>:
+    name: "mise_jr"
+    recher: reche
+    mois_dtt: mois_dt
+    jour_dtt: jour_dt
+    jour_drr: jour_dr
+    solde_: solde
+    date_dpp: date_dp
+    date_rp: date_rep
+    date_rt: date_ret
+    MDBoxLayout:
+        orientation: "vertical"
+        MDTopAppBar:
+            title: "Mise à jour de vos données"
+        ScrollView:
+            MDBoxLayout:
+                orientation: "vertical"
+                padding: dp(20)
+                spacing: dp(8)
+                size_hint_y: None
+                height: self.minimum_height
+                MDTextField:
+                    id: reche
+                    hint_text: "Mois à rechercher"
+                MDRoundFlatIconButton:
+                    text: "Charger le mois"
+                    icon: "magnify"
+                    size_hint_x: 1
+                    on_release: root.recherche()
+                MDTextField:
+                    id: mois_dt
+                    hint_text: "Mois de travail"
+                MDTextField:
+                    id: jour_dt
+                    hint_text: "Jours travaillés"
+                MDTextField:
+                    id: jour_dr
+                    hint_text: "Jours de récupération"
+                MDTextField:
+                    id: solde
+                    hint_text: "Solde en DA"
+                MDTextField:
+                    id: date_dp
+                    hint_text: "Date de payement"
+                MDTextField:
+                    id: date_rep
+                    hint_text: "Date de départ / reprise"
+                MDTextField:
+                    id: date_ret
+                    hint_text: "Date de retour"
+                MDRoundFlatIconButton:
+                    text: "Mise à jour"
+                    md_bg_color: "green"
+                    text_color: "white"
+                    icon: "update"
+                    size_hint_x: 1
+                    on_release: root.miseajour()
+                MDRoundFlatIconButton:
+                    text: "Quitter la page"
+                    md_bg_color: "red"
+                    text_color: "white"
+                    icon: "location-exit"
+                    size_hint_x: 1
+                    on_release: root.quitter()
+
+<RecherchePage>:
+    name: "recherche"
+    lba_t: lba
+    reche_m: reche
+    mois_dtt: mois_dt
+    jour_dtt: jour_dt
+    jour_drr: jour_dr
+    solde_: solde
+    date_dpp: date_dp
+    MDBoxLayout:
+        orientation: "vertical"
+        MDTopAppBar:
+            title: "Recherche par ID ou Mois"
+        ScrollView:
+            MDBoxLayout:
+                orientation: "vertical"
+                padding: dp(20)
+                spacing: dp(10)
+                size_hint_y: None
+                height: self.minimum_height
+                MDLabel:
+                    id: lba
+                    text: "Recherche par mois"
+                    halign: "center"
+                    size_hint_y: None
+                    height: dp(36)
+                MDTextField:
+                    id: reche
+                    hint_text: "Saisissez l'ID ou le mois"
+                MDRoundFlatIconButton:
+                    text: "Rechercher par Mois"
+                    icon: "calendar-search"
+                    size_hint_x: 1
+                    on_release: root.recherche_mois()
+                MDRoundFlatIconButton:
+                    text: "Rechercher par ID"
+                    icon: "identifier"
+                    size_hint_x: 1
+                    on_release: root.recherche_id()
+                MDTextField:
+                    id: mois_dt
+                    hint_text: "Mois"
+                    readonly: True
+                MDTextField:
+                    id: jour_dt
+                    hint_text: "Jours travaillés"
+                    readonly: True
+                MDTextField:
+                    id: jour_dr
+                    hint_text: "Jours récupération"
+                    readonly: True
+                MDTextField:
+                    id: solde
+                    hint_text: "Solde"
+                    readonly: True
+                MDTextField:
+                    id: date_dp
+                    hint_text: "Date payement"
+                    readonly: True
+                MDRoundFlatIconButton:
+                    text: "Quitter la page"
+                    md_bg_color: "red"
+                    text_color: "white"
+                    icon: "location-exit"
+                    size_hint_x: 1
+                    on_release: root.quitter()
+
+<ResultatPage>:
+    name: "resultat"
+    MDBoxLayout:
+        orientation: "vertical"
+        MDTopAppBar:
+            title: "Résultat"
+        MDLabel:
+            text: "Utilisez l'écran Recherche pour consulter un mois."
+            halign: "center"
+        MDRoundFlatIconButton:
+            text: "Quitter"
+            pos_hint: {"center_x": 0.5}
+            on_release: root.quitter()
+
+<SupprimerPage>:
+    name: "delete"
+    sup_champ: sup_input
+    MDBoxLayout:
+        orientation: "vertical"
+        MDTopAppBar:
+            title: "Supprimer un mois"
+        MDBoxLayout:
+            orientation: "vertical"
+            padding: dp(20)
+            spacing: dp(16)
+            MDTextField:
+                id: sup_input
+                hint_text: "Entrez l'ID ou le nom du Mois à supprimer"
+            MDRoundFlatIconButton:
+                text: "Supprimer définitivement"
+                icon: "trash-can"
+                md_bg_color: "red"
+                text_color: "white"
+                size_hint_x: 1
+                on_release: root.supprimer_mois()
+            MDRoundFlatIconButton:
+                text: "Quitter la page"
+                icon: "location-exit"
+                size_hint_x: 1
+                on_release: root.quitter()
+
+<BanquePage>:
+    name: "banque"
+    affiche_s: champ_solde
+    affiche_m: res_solde
+    MDBoxLayout:
+        orientation: "vertical"
+        MDTopAppBar:
+            title: "Banque & Soldes"
+        MDBoxLayout:
+            orientation: "vertical"
+            padding: dp(20)
+            spacing: dp(12)
+            MDTextField:
+                id: champ_solde
+                hint_text: "Mois à consulter"
+            MDRoundFlatIconButton:
+                text: "Afficher solde du mois"
+                icon: "cash"
+                size_hint_x: 1
+                on_release: root.affiche_pm()
+            MDRoundFlatIconButton:
+                text: "Afficher tous les soldes"
+                icon: "bank"
+                size_hint_x: 1
+                on_release: root.affiche_ts()
+            MDLabel:
+                id: res_solde
+                text: ""
+                halign: "center"
+                valign: "top"
+                size_hint_y: 1
+            MDRoundFlatIconButton:
+                text: "Quitter la page"
+                md_bg_color: "red"
+                text_color: "white"
+                icon: "location-exit"
+                size_hint_x: 1
+                on_release: root.quitter()
+
+<AfficheurPage>:
+    name: "afficheur"
+    aff_t: aff_layout
+    MDBoxLayout:
+        orientation: "vertical"
+        MDTopAppBar:
+            title: "Afficher les données"
+        FloatLayout:
+            id: aff_layout
