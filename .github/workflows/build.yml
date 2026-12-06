@@ -65,17 +65,16 @@ jobs:
           raw = open("build.log", errors="ignore").read()
           raw = re.sub(r"\x1b\[[0-9;]*[A-Za-z]", "", raw)
           lines = raw.splitlines()
-          noise = re.compile(r"^#\s+[A-Za-z_0-9]+ = |system-images;|^\[[ =]*\] \d+%")
-          idx = max((i for i, l in enumerate(lines) if "Command failed" in l), default=len(lines))
-          before = [l for l in lines[:idx] if l.strip() and not noise.search(l)]
-          hits = [l[:300] for l in lines
-                  if re.search(r"Traceback|Error|error:|ERROR|fatal|No matching|Could not", l)
-                  and not noise.search(l)]
-          failed = lines[idx][:400] if idx < len(lines) else ""
-          text = ("== Lignes avant l'echec ==\n" + "\n".join(before[-30:])
-                  + "\n== Commande en echec ==\n" + failed
-                  + "\n== Lignes contenant Error/Traceback ==\n" + "\n".join(hits[-15:])
-                  + "\n== SDK platforms ==\n" + str(sorted(os.listdir(os.path.expanduser("~/.buildozer/android/platform/android-sdk/platforms")))))
+          noise = re.compile(r"^#\s+[A-Za-z_0-9]+ = |^export |^\s*env\b|system-images;|^\[[ =]*\] \d+%")
+          marker = re.compile(r"Command failed|ErrorReturnCode|Traceback \(most recent|RUN COMMAND|STDERR")
+          idx = next((i for i, l in enumerate(lines) if marker.search(l)), len(lines))
+          clean = lambda seq: [l[:250] for l in seq if l.strip() and not noise.search(l)]
+          before = clean(lines[max(0, idx - 200):idx])[-25:]
+          after = clean(lines[idx:idx + 400])[:25]
+          hits = clean([l for l in lines if re.search(r"error:|Error|ERROR|fatal|No such file|not found|undefined reference", l)])
+          text = ("== Avant ==\n" + "\n".join(before)
+                  + "\n== A partir de l'echec ==\n" + "\n".join(after)
+                  + "\n== Erreurs (dernieres) ==\n" + "\n".join(hits[-12:]))
           print(text)
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
               f.write("### Derniere erreur du build\n```\n" + text + "\n```\n")
