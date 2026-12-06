@@ -41,11 +41,16 @@ jobs:
         run: |
           set +o pipefail
           SDK=$HOME/.buildozer/android/platform/android-sdk
-          mkdir -p "$SDK"
+          mkdir -p "$SDK/platforms"
           yes | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --sdk_root="$SDK" \
-            "platform-tools" "platforms;android-33" "build-tools;34.0.0"
+            "platform-tools" "platforms;android-33" "build-tools;34.0.0" || true
+          # Fallback: reuse the platform already present on the runner
+          if [ ! -d "$SDK/platforms/android-33" ] && [ -d "$ANDROID_HOME/platforms/android-33" ]; then
+            ln -s "$ANDROID_HOME/platforms/android-33" "$SDK/platforms/android-33"
+          fi
           ln -sfn $ANDROID_HOME/cmdline-tools/latest "$SDK/tools"
-          ls "$SDK/build-tools"
+          echo "build-tools:"; ls "$SDK/build-tools"
+          echo "platforms:"; ls "$SDK/platforms"
 
       - name: Build APK
         run: |
@@ -69,7 +74,8 @@ jobs:
           failed = lines[idx][:400] if idx < len(lines) else ""
           text = ("== Lignes avant l'echec ==\n" + "\n".join(before[-30:])
                   + "\n== Commande en echec ==\n" + failed
-                  + "\n== Lignes contenant Error/Traceback ==\n" + "\n".join(hits[-15:]))
+                  + "\n== Lignes contenant Error/Traceback ==\n" + "\n".join(hits[-15:])
+                  + "\n== SDK platforms ==\n" + str(sorted(os.listdir(os.path.expanduser("~/.buildozer/android/platform/android-sdk/platforms")))))
           print(text)
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
               f.write("### Derniere erreur du build\n```\n" + text + "\n```\n")
